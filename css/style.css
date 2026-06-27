@@ -1,0 +1,183 @@
+:root {
+    --color-brown-950: #2a1a17;
+    --color-brown-900: #3e2723;
+    --color-brown-800: #4e342e;
+    --color-brown-700: #5d4037;
+    --color-brown-100: #efebe9;
+    --color-gold-400: #d4af37;
+    --color-gold-500: #c5a028;
+    --color-gold-600: #b08d20;
+    --color-gold-glow: #fadd80;
+    --color-cream: #fffef4; /* Lighter cream, less yellow */
+    --color-white: #ffffff;
+}
+
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="%23d4af37" /></svg>') 10 10, auto;
+}
+
+a, button, .cursor-pointer {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="%23c5a028" /></svg>') 12 12, pointer;
+}
+
+/* Custom Scrollbar - Brown theme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-brown-900);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-gold-400);
+    border-radius: 4px;
+}
+
+/* Ambient Floating Particles */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+}
+
+.petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+    will-change: transform;
+}
+
+/* Utilities */
+.text-shadow-gold {
+    text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+}
+
+/* Mandala Spin Animation */
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 60s linear infinite;
+}
+
+/* Component Classes */
+.entry-card {
+    position: relative;
+    padding: 3rem;
+    border: 1px solid rgba(197, 160, 40, 0.3); /* gold-500/30 */
+    background-color: rgba(62, 39, 35, 0.4); /* brown-900/40 */
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+    transition: transform 0.7s;
+}
+
+.entry-card:hover {
+    transform: scale(1.05);
+}
+
+.entry-card-inner-border {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(197, 160, 40, 0.5); /* gold-500/50 */
+    border-radius: 1rem;
+    margin: 0.5rem;
+    pointer-events: none;
+}
+
+.btn-open {
+    position: relative;
+    padding: 1rem 2rem;
+    background: transparent;
+    border: 2px solid var(--color-gold-500);
+    color: var(--color-gold-500);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    overflow: hidden;
+    border-radius: 9999px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.btn-open:hover {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+    color: var(--color-brown-900);
+}
+
+.btn-open .btn-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-gold-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease-out;
+    z-index: -1;
+}
+
+.btn-open:hover .btn-bg {
+    transform: scaleX(1);
+}
+
+.hero-date-badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: rgba(62, 39, 35, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(197, 160, 40, 0.5);
+    border-radius: 0.75rem;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-card {
+    position: relative;
+    background-color: var(--color-white);
+    border: 1px solid rgba(197, 160, 40, 0.6);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.venue-card-inner {
+    height: 100%;
+    background-color: var(--color-white);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    padding: 1.5rem;
+    border: 1px solid rgba(197, 160, 40, 0.4);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s, border-color 0.5s;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.venue-card-inner:hover {
+    border-color: var(--color-gold-400);
+    transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
+}
